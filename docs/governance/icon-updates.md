@@ -17,6 +17,39 @@ Google Cloudは現行のCore・カテゴリの2セットを保管し、Legacyと
 
 アイコン体系の変更と旧版の混入を考慮し、参考記事の掲載年や見た目の馴染みを最新版の判定基準にしない。ツールの内蔵素材も公式配布物と照合する。
 
+## 作図前の事前確認
+
+文字だけのノードで下書きを始めない。次の順で、アイコンを取得してから配置する。
+
+1. 図に登場する技術要素（製品、言語、ランタイム、プロトコルの担い手、認証手段）を列挙する。論理層や内製処理は対象外。
+2. 各要素を`assets/icons/manifest.json`と照合する。登録済みなら配布元を再確認して最終確認日を更新する。
+3. 未登録の要素は、下表と各社の公式ページから配布元を探して取得し、manifestへ登録する。**取得を試みずに文字へ倒さない。**
+4. 公式の配布が確認できなかった要素だけ、下の「公式素材がない場合」に従う。
+5. 描画前に`cargo run --release -- validate-diagrams`を実行する。アイコンも`asset_unavailable_reason`も持たない製品ノードは、バリデータが拒否する。
+
+## 取得済みの配布元
+
+| 要素 | 公式ページ | 配布物 | 保存先 |
+| --- | --- | --- | --- |
+| GitHub | [GitHub Logos](https://github.com/logos) | `GitHub_Logos.zip`のInvertocat | `assets/icons/github/` |
+| DuckDB | [Design](https://duckdb.org/design/) | `duckdb.zip` | `assets/icons/duckdb/` |
+| Docker | [Media resources](https://www.docker.com/company/newsroom/media-resources/) | `docker-mark-ether.svg` | `assets/icons/docker/` |
+| Rust | [rust-artwork](https://github.com/rust-lang/rust-artwork/tree/master/logo) | `rust-logo.svg` | `assets/icons/rust/` |
+| TypeScript | [Branding](https://www.typescriptlang.org/branding) | `typescript-design-assets.zip` | `assets/icons/typescript/` |
+| Apache Iceberg | [Iceberg](https://iceberg.apache.org/) | 文字なしPNG（下記） | `assets/icons/apache/iceberg/` |
+
+表にない要素は、同じ手順で配布元を調べて表へ追記する。商標・利用条件は要素ごとに配布元で確認し、manifestの`usage_reference`に記録する。
+
+## 公式素材がない場合
+
+| 状況 | 扱い |
+| --- | --- |
+| 製品に専用素材がないが、提供元のカテゴリ素材が公式にある | カテゴリ素材を使い、製品名を併記する。Google Cloud認証のようにカテゴリで代用した場合は、成果物の未確認事項へ記録する |
+| 公式ロゴの配布がない（シェル、設定方式など） | Material Symbolsの汎用記号を使う。`zsh`のように特定ソフトの名前を出す場合も、公式ロゴと誤認させない |
+| 配布元を探したが取得できない | アイコンなしにして、ノードへ`asset_unavailable_reason`（探した場所と結果）を記載し、成果物の未確認事項へ記録する |
+
+汎用記号と代用素材は、公式の製品ロゴではないことを凡例または未確認事項に書く。
+
 ## 作成・更新の手順
 
 1. 図に登場する製品を確定する。論理層を製品と誤認してアイコンを付けない。

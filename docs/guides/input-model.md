@@ -19,7 +19,7 @@
 
 `fit`は`{"members": ["node_id", "child_region_id"], "padding": 24}`。子領域から順に外接範囲を計算し、上部に見出し分の高さを加える。線の通路も必要な領域では明示的な`geometry`を使う。
 
-`icons`は`[{"asset": "assets/icons/...svg"}]`。複数の場合も同じ一つの処理ノードであり、別の実行工程ではない。図形・ラベルの扱いは[ノード](../components/node.md)に従う。出典は`source`、指定による追加は`basis: user_requested`、図の対象外は`omitted`へ記録する。
+`icons`は`[{"asset": "assets/icons/...svg"}]`。`representation`が`icon`・`horizontal`のノードと`product: true`のノードは`icons`が必須。公式素材を取得できない場合だけ、`icons`の代わりに`asset_unavailable_reason`（探した場所と結果の文字列）を書く。両方は指定できない。複数の場合も同じ一つの処理ノードであり、別の実行工程ではない。図形・ラベルの扱いは[ノード](../components/node.md)に従う。出典は`source`、指定による追加は`basis: user_requested`、図の対象外は`omitted`へ記録する。
 
 `exports`（`["mermaid", "drawio"]`）を指定すると、SVGに加えてその形式も生成する。`title`・`purpose`等はSVGの非表示情報と付随Markdownに使う。表示文言（`title`・`purpose`・領域の`label`・ノードの`name`／`role`／`display_*`・接続の`label`／`data`／`method`／`frequency`）は英語で記述し、他言語は[ローカライズ](localization.md)の翻訳ファイルへID別に保存する。モデルに存在することは画像内へタイトルや注釈を追加する指定ではない。
 

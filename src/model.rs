@@ -227,6 +227,17 @@ pub fn validate(model: &Value, tokens: &Value) -> Result<()> {
             if !matches!(representation, "icon" | "horizontal" | "logical" | "data") {
                 errors.push(format!("unknown representation: {id}"));
             }
+            // A product node must carry an official asset, or say why none was available.
+            let needs_asset = matches!(representation, "icon" | "horizontal") || truthy(item.get("product"));
+            if needs_asset && items(item, "icons").is_empty() {
+                match item.get("asset_unavailable_reason") {
+                    Some(Value::String(reason)) if !reason.trim().is_empty() => {}
+                    Some(_) => errors.push(format!("asset_unavailable_reason must be a non-empty string: {id}")),
+                    None => errors.push(format!("node has no icons or asset_unavailable_reason: {id}")),
+                }
+            } else if !items(item, "icons").is_empty() && item.get("asset_unavailable_reason").is_some() {
+                errors.push(format!("asset_unavailable_reason conflicts with icons: {id}"));
+            }
         }
     }
 

@@ -97,6 +97,7 @@
         112
       ],
       "representation": "horizontal",
+      "asset_unavailable_reason": "Specimen of a name-only horizontal node for a logical concept",
       "region_id": "horizontal"
     },
     {

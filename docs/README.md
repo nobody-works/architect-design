@@ -56,7 +56,7 @@
 ## 運用とサンプル
 
 - [規則の追加・変更](governance/contribution.md)
-- [公式アイコンの取得・更新](governance/icon-updates.md)
+- [公式アイコンの取得・更新](governance/icon-updates.md)（作図前の事前確認、取得済みの配布元、公式素材がない場合を含む）
 - [出力例の一覧・再生成方法](../examples/README.md)
 - [公式素材と取得記録](../assets/icons/README.md)
 - [素材と参照の検証](../src/assets.rs)
