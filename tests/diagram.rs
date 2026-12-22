@@ -265,3 +265,19 @@ fn mermaid_and_drawio_exports_follow_the_model() {
     assert!(xml.contains("<mxCell id=\"ab\"") && xml.contains("value=\"Say &quot;hi&quot; &amp; &lt;go&gt;&#10;Input data\""));
     roxmltree::Document::parse(&xml).unwrap();
 }
+
+#[test]
+fn product_nodes_need_an_icon_or_a_stated_reason() {
+    let mut m = fixture();
+    m["nodes"][0]["product"] = json!(true);
+    rejected(&m, "node has no icons or asset_unavailable_reason: a");
+    m["nodes"][0]["asset_unavailable_reason"] = json!("  ");
+    rejected(&m, "asset_unavailable_reason must be a non-empty string: a");
+    m["nodes"][0]["asset_unavailable_reason"] = json!("No official asset is distributed");
+    check(&m).unwrap();
+    m["nodes"][0]["icons"] = json!([{"asset": "assets/icons/material-symbols/terminal.svg"}]);
+    rejected(&m, "asset_unavailable_reason conflicts with icons: a");
+    let mut m = fixture();
+    m["nodes"][0]["representation"] = json!("icon");
+    rejected(&m, "node has no icons or asset_unavailable_reason: a");
+}

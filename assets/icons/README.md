@@ -8,11 +8,12 @@
 | --- | --- | --- | --- |
 | Google Cloud | `google-cloud/` | 現行Core 19点・カテゴリ26点の全SVG（合計45点） | 2026-10-18 |
 | AWS | `aws/` | 公式Icon package（07312026）のSVG 1,852点 | 2026-10-17 |
-| Material Symbols | `material-symbols/` | 組織・汎用DB・人の3点（Outlined） | 2026-10-27 |
+| Material Symbols | `material-symbols/` | 組織・汎用DB・人・ターミナルの4点（Outlined） | 2026-10-27 |
 | Google Workspace | `google-workspace/` | ブランドロゴ1点・主要アプリ19点（計20点） | 2026-10-27 |
 | Apache | `apache/` | Airflow・Beamの公式SVG各1点、Icebergの文字なしPNG 1点 | 2026-11-02 |
 | Microsoft Office / Microsoft 365 | `microsoft-office/` | Word・Excel・PowerPoint・Outlook・OneNote・OneDrive・Teamsの公式SVG計7点 | 2026-11-02 |
 | dbt | `dbt/` | 公式シンボル1点 | 2026-10-27 |
+| GitHub / DuckDB / Docker / Rust / TypeScript | `github/`・`duckdb/`・`docker/`・`rust/`・`typescript/` | 各公式配布元のロゴ各1点（Invertocat・DuckDBアイコン・Docker mark・Rustロゴ・TypeScriptロゴ） | 2026-12-17 |
 | Azure | `azure/` | 公式Public Service Icons V24のSVG 714点 | 2026-10-17 |
 
 各提供元のアーカイブ内のディレクトリ構造・ファイル名・バイト列を保持する。同じ素材の重複画像、OSの管理ファイル、ツールキットは収録しない。公式の文字なし素材がPNGのみの場合は、PNGを変換・加工せず収録できる。Google Cloudは`core/`と`categories/`の2セットのみを収録し、Legacyやルート直下の互換コピーは置かない。
